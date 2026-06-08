@@ -15,3 +15,60 @@
 
 В отличие от базового варианта, где слова выводятся в произвольном порядке, в данной реализации используется сортировка по алфавиту для удобства восприятия результатов.
 
+### 1. Алгоритм решения
+
+1. Открыть файл и прочитать содержимое
+2. Привести текст к нижнему регистру (для регистронезависимого подсчёта)
+3. Разбить текст на слова с помощью метода `split()`
+4. Создать пустой словарь для хранения слов и их количества
+5. Пройти по каждому слову в цикле:
+   - Если слово уже есть в словаре → увеличить счётчик на 1
+   - Если слова нет → добавить его в словарь со значением 1
+6. Отсортировать ключи словаря в алфавитном порядке
+7. Вывести результат
+
+### 2. Реализация программы
+
+**Полный код программы:**
+
+```python
+def count_words(text):
+    words = text.lower().split()
+    word_count = {}
+    
+    for word in words:
+        if word in word_count:
+            word_count[word] += 1
+        else:
+            word_count[word] = 1
+    
+    return word_count
+
+def print_sorted_results(word_count):
+    sorted_words = sorted(word_count.keys())
+    
+    for word in sorted_words:
+        print(f"{word} -> {word_count[word]}")
+
+def main():
+    
+    print("\nВведите текст для анализа:")
+    user_text = input("> ")
+    
+    if not user_text.strip():
+        print("Ошибка: Вы не ввели текст!")
+        return
+    
+    result = count_words(user_text)
+    
+    print("\nРезультат подсчета слов:")
+    print("-" * 30)
+    print_sorted_results(result)
+    
+    print("-" * 30)
+    print(f"Всего уникальных слов: {len(result)}")#
+    print(f"Всего слов в тексте: {sum(result.values())}")#
+
+if __name__ == "__main__":
+    main()
+
